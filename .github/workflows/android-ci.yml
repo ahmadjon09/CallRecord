@@ -1,0 +1,186 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    name: Verify, test, and package APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android API 37.1 SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-37.1 build-tools;37.0.0'
+
+      - name: Validate Gradle Wrapper JAR
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Verify pinned Gradle Wrapper checksum
+        run: |
+          echo '3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check --strict
+          grep -F 'gradle-9.8.1-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          grep -F 'distributionSha256Sum=dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f' gradle/wrapper/gradle-wrapper.properties
+
+      - name: Configure Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          dependency-graph: disabled
+
+      - name: Run unit tests, lint, and APK builds
+        shell: bash
+        run: |
+          set +e
+          : > "$RUNNER_TEMP/gradle-ci.log"
+          status=1
+          for attempt in 1 2 3; do
+            attempt_log="$RUNNER_TEMP/gradle-ci-attempt-$attempt.log"
+            gradle_args=(--no-daemon --stacktrace)
+            if (( attempt > 1 )); then gradle_args+=(--refresh-dependencies); fi
+            gradle_args+=( :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease )
+            ./gradlew "${gradle_args[@]}" 2>&1 | tee "$attempt_log"
+            status=${PIPESTATUS[0]}
+            cat "$attempt_log" >> "$RUNNER_TEMP/gradle-ci.log"
+            if (( status == 0 )); then break; fi
+            if (( attempt == 3 )) || ! grep -Eiq 'plugin.*not found|could not resolve|could not (get|head)|temporary failure|unknownhostexception|connection timed out' "$attempt_log"; then break; fi
+            echo "::warning::Gradle dependency resolution failed; retrying (attempt $((attempt + 1))/3)."
+            sleep 10
+          done
+          if (( status != 0 )); then
+            {
+              echo '### Gradle failure output (last 100 lines)'
+              echo '```text'
+              tail -n 100 "$RUNNER_TEMP/gradle-ci.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            details="$(grep -E -B 3 -A 5 'FAILURE: Build failed|What went wrong:|Execution failed for task|^e: |^error:|Could not |Unresolved reference|^> Task .* FAILED' "$RUNNER_TEMP/gradle-ci.log" | tail -n 60)"
+            if [[ -z "$details" ]]; then details="$(tail -n 100 "$RUNNER_TEMP/gradle-ci.log")"; fi
+            message="$(printf '%s' "$details" | tr '\r\n' '  ' | cut -c1-6000 | sed 's/%/%25/g')"
+            printf '::error title=Gradle diagnostics::%s\n' "$message"
+          fi
+          exit "$status"
+
+      - name: Report test and lint failures
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+
+          newline = chr(10)
+          summary_path = os.environ['GITHUB_STEP_SUMMARY']
+          found_tests = False
+          for path in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              root = ET.parse(path).getroot()
+              for case in root.iter('testcase'):
+                  for tag in ('failure', 'error'):
+                      failure = case.find(tag)
+                      if failure is None:
+                          continue
+                      found_tests = True
+                      name = f"{case.get('classname', '')}.{case.get('name', '')}"
+                      details = newline.join(part for part in (failure.get('message', ''), failure.text or '') if part).strip()
+                      message = f"{name}: {details}"[:5000]
+                      escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                      print(f'::error title=Unit test failure::{escaped}')
+                      with open(summary_path, 'a', encoding='utf-8') as summary:
+                          summary.write('### Unit test failure: `' + name + '`' + newline * 2 + '```text' + newline + details + newline + '```' + newline)
+          if not found_tests:
+              print('No JUnit XML failure entries were found.')
+
+          found_lint = False
+          lint_reports = []
+          for path in Path('app/build').rglob('*.xml'):
+              try:
+                  root = ET.parse(path).getroot()
+              except ET.ParseError:
+                  continue
+              if root.tag.rsplit('}', 1)[-1] == 'issues':
+                  lint_reports.append(path)
+                  for issue in root.iter():
+                      if issue.tag.rsplit('}', 1)[-1] != 'issue' or issue.get('severity', '').lower() not in ('error', 'fatal'):
+                          continue
+                      found_lint = True
+                      issue_id = issue.get('id', 'Unknown')
+                      message = issue.get('message', 'No lint message')
+                      location = next((child for child in issue if child.tag.rsplit('}', 1)[-1] == 'location'), None)
+                      source = location.get('file', '') if location is not None else ''
+                      line = location.get('line', '1') if location is not None else '1'
+                      if source and os.path.isabs(source):
+                          source = os.path.relpath(source, os.getcwd())
+                      escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                      properties = f' file={source},line={line}' if source else ''
+                      print(f'::error{properties} title=Android lint {issue_id}::{escaped}')
+                      with open(summary_path, 'a', encoding='utf-8') as summary:
+                          summary.write(f'- **{issue_id}** `{source}:{line}` — {message}' + newline)
+          reported_lint = set()
+          text_reports = list(Path('app/build').rglob('lint-results*.txt'))
+          for path in text_reports:
+              for report_line in path.read_text(encoding='utf-8', errors='replace').splitlines():
+                  match = re.match(r'^(.*):(\d+):\s*(?:Error|Fatal):\s*(.*)$', report_line)
+                  if match is None:
+                      continue
+                  source, line, message = match.groups()
+                  issue_match = re.search(r'\s+\[([A-Za-z0-9_]+)\]\s*$', message)
+                  issue_id = issue_match.group(1) if issue_match else 'Unknown'
+                  if issue_match:
+                      message = message[:issue_match.start()].rstrip()
+                  if os.path.isabs(source):
+                      source = os.path.relpath(source, os.getcwd())
+                  key = (source, line, issue_id, message)
+                  if key in reported_lint:
+                      continue
+                  reported_lint.add(key)
+                  found_lint = True
+                  escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                  print(f'::error file={source},line={line} title=Android lint {issue_id}::{escaped}')
+                  with open(summary_path, 'a', encoding='utf-8') as summary:
+                      summary.write(f'- **{issue_id}** `{source}:{line}` — {message}' + newline)
+          if not found_lint:
+              names = ', '.join(str(path) for path in lint_reports + text_reports) or 'no XML/text lint report found'
+              print(f'::error title=Lint report discovery::{names}')
+          PY
+
+      - name: Verify built APKs have no Internet permission
+        run: scripts/verify_apk_permissions.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ovozdaftar-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unsigned release APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ovozdaftar-release-unsigned-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

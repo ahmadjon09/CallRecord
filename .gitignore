@@ -1,0 +1,37 @@
+# Gradle / Android build outputs
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+
+# Signing material and local secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Generated binaries and local test data
+*.apk
+*.aab
+*.ap_
+*.hprof
+*.wav
+*.m4a
+*.opus
+*.mp3
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Android Studio captures
+captures/

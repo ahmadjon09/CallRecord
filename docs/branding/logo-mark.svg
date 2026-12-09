@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OvozDaftar notebook and sound wave mark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF0FF"/><stop offset="1" stop-color="#C8D6FF"/></linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24395D"/><stop offset="1" stop-color="#132238"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7284F2"/><stop offset="1" stop-color="#38B7B2"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M132 123c0-17 14-31 31-31h186c17 0 31 14 31 31v268c0 17-14 31-31 31H163c-17 0-31-14-31-31z" fill="url(#ink)"/>
+  <path d="M174 149h75v216h-75zM263 149h75v216h-75z" fill="#F3F6FF"/>
+  <path d="M174 164h75v10h-75zM263 164h75v10h-75zM174 340h75v10h-75zM263 340h75v10h-75z" fill="#C7D4FF"/>
+  <g fill="url(#wave)">
+    <rect x="190" y="235" width="13" height="43" rx="6"/><rect x="212" y="211" width="13" height="91" rx="6"/>
+    <rect x="234" y="229" width="10" height="55" rx="5"/><rect x="275" y="229" width="10" height="55" rx="5"/>
+    <rect x="293" y="199" width="13" height="115" rx="6"/><rect x="315" y="220" width="13" height="73" rx="6"/>
+  </g>
+</svg>

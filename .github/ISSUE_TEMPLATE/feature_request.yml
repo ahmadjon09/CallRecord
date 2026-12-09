@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement for OvozDaftar.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OvozDaftar is local-first and does not use root, Shizuku, Accessibility-based recording, analytics, or cloud uploads. Do not attach recordings or personal call data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What task is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: This request does not require uploading recordings or personal call information.
+          required: true
