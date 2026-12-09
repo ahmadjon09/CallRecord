@@ -74,16 +74,12 @@ class CallMonitorService : Service() {
 
         try {
             val notification = buildNotification(recording = false)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ServiceCompat.startForeground(
-                    this,
-                    NOTIFICATION_ID,
-                    notification,
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE,
-                )
+            val foregroundServiceType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
             } else {
-                ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0)
+                0
             }
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, foregroundServiceType)
             telephonyManager = getSystemService(TelephonyManager::class.java)
             registerCallStateListener()
             monitoring = true

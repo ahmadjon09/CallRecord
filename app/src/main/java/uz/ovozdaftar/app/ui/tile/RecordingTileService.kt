@@ -1,5 +1,6 @@
 package uz.ovozdaftar.app.ui.tile
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
@@ -29,8 +30,14 @@ class RecordingTileService : TileService() {
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE,
             ))
         } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(intent)
+            // Android versions before API 34 only provide the Intent overload.
+            collapseOnPre34(intent)
         }
+    }
+
+    @SuppressLint("Deprecated")
+    private fun collapseOnPre34(intent: Intent) {
+        @Suppress("DEPRECATION")
+        startActivityAndCollapse(intent)
     }
 }
