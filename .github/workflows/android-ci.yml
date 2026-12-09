@@ -68,6 +68,36 @@ jobs:
           fi
           exit "$status"
 
+      - name: Report unit test failures
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import xml.etree.ElementTree as ET
+
+          newline = chr(10)
+          found = False
+          for path in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              root = ET.parse(path).getroot()
+              for case in root.iter('testcase'):
+                  for tag in ('failure', 'error'):
+                      failure = case.find(tag)
+                      if failure is None:
+                          continue
+                      found = True
+                      name = f"{case.get('classname', '')}.{case.get('name', '')}"
+                      details = newline.join(part for part in (failure.get('message', ''), failure.text or '') if part).strip()
+                      message = f"{name}: {details}"[:5000]
+                      escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                      print(f'::error title=Unit test failure::{escaped}')
+                      with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                          summary.write('### Unit test failure: `' + name + '`' + newline * 2 + '```text' + newline + details + newline + '```' + newline)
+          if not found:
+              print('No JUnit XML failure entries were found.')
+          PY
+
       - name: Verify built APKs have no Internet permission
         run: scripts/verify_apk_permissions.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
 
