@@ -60,7 +60,9 @@ jobs:
               tail -n 100 "$RUNNER_TEMP/gradle-ci.log"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
-            message="$(tail -n 25 "$RUNNER_TEMP/gradle-ci.log" | tr '\r\n' '  ' | cut -c1-6000 | sed 's/%/%25/g')"
+            details="$(grep -E -B 3 -A 5 'FAILURE: Build failed|What went wrong:|Execution failed for task|^e: |^error:|Could not |Unresolved reference|^> Task .* FAILED' "$RUNNER_TEMP/gradle-ci.log" | tail -n 60)"
+            if [[ -z "$details" ]]; then details="$(tail -n 100 "$RUNNER_TEMP/gradle-ci.log")"; fi
+            message="$(printf '%s' "$details" | tr '\r\n' '  ' | cut -c1-6000 | sed 's/%/%25/g')"
             printf '::error title=Gradle diagnostics::%s\n' "$message"
           fi
           exit "$status"
