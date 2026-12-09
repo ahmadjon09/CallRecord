@@ -35,7 +35,7 @@ class RecordingTileService : TileService() {
         }
     }
 
-    @SuppressLint("Deprecated")
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     private fun collapseOnPre34(intent: Intent) {
         @Suppress("DEPRECATION")
         startActivityAndCollapse(intent)
