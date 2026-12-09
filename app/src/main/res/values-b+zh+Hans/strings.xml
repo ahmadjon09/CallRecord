@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">录音</string>
+    <string name="nav_contacts">联系人</string>
+    <string name="nav_search">搜索</string>
+    <string name="nav_settings">设置</string>
+    <string name="hero_title">通话归档</string>
+    <string name="hero_subtitle">私人备注和录音仅保存在此设备上。</string>
+    <string name="empty_recordings_title">暂无录音</string>
+    <string name="empty_recordings_body">手机能够保存的录音会显示在这里。</string>
+    <string name="search_hint">搜索号码、姓名、备注或标签</string>
+    <string name="search_no_results">未找到结果</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_incoming">来电</string>
+    <string name="filter_outgoing">去电</string>
+    <string name="filter_favorites">收藏</string>
+    <string name="consent_title">录音前须知</string>
+    <string name="consent_body">通话录音法律因地区而异。请取得当地要求的同意并告知通话参与者。本应用不会隐藏；除非你主动导出，否则录音不会离开设备。</string>
+    <string name="consent_accept">我已了解并同意</string>
+    <string name="permission_title">设置权限</string>
+    <string name="permission_subtitle">仅在使用相应功能时才需要权限；之后可在 Android 设置中更改。</string>
+    <string name="permission_audio_title">麦克风</string>
+    <string name="permission_audio_body">用于录制麦克风声音；不能解锁 Android 保护的通话对方音频。</string>
+    <string name="permission_phone_state_title">电话状态</string>
+    <string name="permission_phone_state_body">检测蜂窝电话的开始和结束。</string>
+    <string name="button_continue">继续</string>
+    <string name="button_later">暂不</string>
+    <string name="settings_auto_record_title">自动录音</string>
+    <string name="settings_monitor_title">通话监控</string>
+    <string name="settings_speaker_mic_title">允许麦克风备用录音</string>
+    <string name="settings_speaker_mic_summary">此方式只录制麦克风。若要听到对方，请自行打开扬声器；不保证效果。</string>
+    <string name="language_title">应用语言</string>
+    <string name="language_auto">自动（系统语言）</string>
+    <string name="theme_title">主题</string>
+    <string name="diagnostics_title">诊断</string>
+    <string name="battery_title">后台与电池</string>
+    <string name="privacy_title">隐私</string>
+    <string name="privacy_summary">录音和备注保存在应用的私有存储中。应用没有 Internet 权限、分析、崩溃报告或云同步。仅在你分享录音时，接收应用才会获得副本。卸载应用后，本地文件会被删除。</string>
+    <string name="stop_recording">停止录音</string>
+    <string name="stop_monitoring">停止监控</string>
+    <string name="notification_recording_title">正在录音</string>
+    <string name="notification_monitor_title">通话监控已开启</string>
+</resources>

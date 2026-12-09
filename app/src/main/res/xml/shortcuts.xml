@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_recent"
+        android:shortcutId="recent_recording"
+        android:shortLabel="@string/shortcut_recent"
+        android:longLabel="@string/shortcut_recent">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="uz.ovozdaftar.app.MainActivity"
+            android:targetPackage="uz.ovozdaftar.app">
+            <extra android:name="shortcut" android:value="recent" />
+        </intent>
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutId="search_recordings"
+        android:shortLabel="@string/shortcut_search"
+        android:longLabel="@string/shortcut_search">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="uz.ovozdaftar.app.MainActivity"
+            android:targetPackage="uz.ovozdaftar.app">
+            <extra android:name="shortcut" android:value="search" />
+        </intent>
+    </shortcut>
+</shortcuts>

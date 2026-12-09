@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">रिकॉर्डिंग</string>
+    <string name="nav_contacts">संपर्क</string>
+    <string name="nav_search">खोजें</string>
+    <string name="nav_settings">सेटिंग</string>
+    <string name="hero_title">कॉल संग्रह</string>
+    <string name="hero_subtitle">निजी नोट और रिकॉर्डिंग इसी डिवाइस पर रहती हैं।</string>
+    <string name="empty_recordings_title">अभी कोई रिकॉर्डिंग नहीं</string>
+    <string name="empty_recordings_body">फ़ोन जिन रिकॉर्डिंग को सहेज पाएगा, वे यहाँ दिखेंगी।</string>
+    <string name="search_hint">नंबर, नाम, नोट या टैग खोजें</string>
+    <string name="search_no_results">कोई परिणाम नहीं मिला</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_incoming">आने वाली</string>
+    <string name="filter_outgoing">जाने वाली</string>
+    <string name="filter_favorites">पसंदीदा</string>
+    <string name="consent_title">रिकॉर्ड करने से पहले</string>
+    <string name="consent_body">कॉल रिकॉर्डिंग के कानून स्थान के अनुसार अलग होते हैं। आवश्यक सहमति लें और प्रतिभागियों को बताएं। ऐप छिपता नहीं है और आपके चुने निर्यात के अलावा रिकॉर्डिंग डिवाइस से बाहर नहीं भेजता।</string>
+    <string name="consent_accept">मैं समझता/समझती हूँ और सहमत हूँ</string>
+    <string name="permission_title">अनुमतियाँ सेट करें</string>
+    <string name="permission_subtitle">हर अनुमति केवल संबंधित सुविधा के लिए चाहिए। बाद में Android सेटिंग में बदल सकते हैं।</string>
+    <string name="permission_audio_title">माइक्रोफ़ोन</string>
+    <string name="permission_audio_body">माइक्रोफ़ोन रिकॉर्ड करने के लिए आवश्यक; Android द्वारा सुरक्षित दूसरे पक्ष का ऑडियो उपलब्ध नहीं कराता।</string>
+    <string name="permission_phone_state_title">फ़ोन स्थिति</string>
+    <string name="permission_phone_state_body">सेलुलर कॉल शुरू और समाप्त होने का पता लगाता है।</string>
+    <string name="button_continue">जारी रखें</string>
+    <string name="button_later">अभी नहीं</string>
+    <string name="settings_auto_record_title">अपने-आप रिकॉर्ड करें</string>
+    <string name="settings_monitor_title">कॉल निगरानी</string>
+    <string name="settings_speaker_mic_title">माइक्रोफ़ोन विकल्प की अनुमति दें</string>
+    <string name="settings_speaker_mic_summary">यह केवल माइक्रोफ़ोन रिकॉर्ड करता है। दूसरे पक्ष को सुनने के लिए स्पीकर स्वयं चालू करें; इसकी गारंटी नहीं है।</string>
+    <string name="language_title">ऐप की भाषा</string>
+    <string name="language_auto">स्वचालित (सिस्टम भाषा)</string>
+    <string name="theme_title">थीम</string>
+    <string name="diagnostics_title">निदान</string>
+    <string name="battery_title">बैकग्राउंड और बैटरी</string>
+    <string name="privacy_title">गोपनीयता</string>
+    <string name="privacy_summary">रिकॉर्डिंग और नोट इस ऐप के निजी स्टोरेज में रहते हैं। ऐप के पास इंटरनेट अनुमति, एनालिटिक्स, क्रैश रिपोर्ट या क्लाउड सिंक नहीं है। दूसरी ऐप को कॉपी केवल तब मिलती है जब आप रिकॉर्डिंग साझा करते हैं। ऐप हटाने पर स्थानीय फ़ाइलें भी हट जाती हैं।</string>
+    <string name="stop_recording">रिकॉर्डिंग रोकें</string>
+    <string name="stop_monitoring">निगरानी रोकें</string>
+    <string name="notification_recording_title">रिकॉर्डिंग जारी है</string>
+    <string name="notification_monitor_title">कॉल निगरानी चालू है</string>
+</resources>

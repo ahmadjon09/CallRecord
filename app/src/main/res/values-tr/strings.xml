@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">Kayıtlar</string>
+    <string name="nav_contacts">Kişiler</string>
+    <string name="nav_search">Ara</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="hero_title">Arama arşiviniz</string>
+    <string name="hero_subtitle">Kişisel notlar ve kayıtlar bu cihazda saklanır.</string>
+    <string name="empty_recordings_title">Henüz kayıt yok</string>
+    <string name="empty_recordings_body">Telefonun kaydedebildiği kayıtlar burada görünür.</string>
+    <string name="search_hint">Numara, ad, not veya etikette ara</string>
+    <string name="search_no_results">Sonuç bulunamadı</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_incoming">Gelen</string>
+    <string name="filter_outgoing">Giden</string>
+    <string name="filter_favorites">Favoriler</string>
+    <string name="consent_title">Kaydetmeden önce</string>
+    <string name="consent_body">Arama kaydı yasaları bölgeye göre değişir. Gerekli onayı alın ve katılımcıları bilgilendirin. Uygulama gizlenmez; dışa aktarma dışında kayıtları cihazdan göndermez.</string>
+    <string name="consent_accept">Anladım ve kabul ediyorum</string>
+    <string name="permission_title">İzinleri ayarla</string>
+    <string name="permission_subtitle">Her izin yalnızca ilgili özellik kullanıldığında gerekir. Daha sonra Android ayarlarından değiştirebilirsiniz.</string>
+    <string name="permission_audio_title">Mikrofon</string>
+    <string name="permission_audio_body">Mikrofonla kayıt için gerekir; korumalı karşı taraf arama sesine erişim sağlamaz.</string>
+    <string name="permission_phone_state_title">Telefon durumu</string>
+    <string name="permission_phone_state_body">Hücresel aramanın başladığını ve bittiğini algılar.</string>
+    <string name="button_continue">Devam et</string>
+    <string name="button_later">Şimdi değil</string>
+    <string name="settings_auto_record_title">Otomatik kayıt</string>
+    <string name="settings_monitor_title">Arama izleme</string>
+    <string name="settings_speaker_mic_title">Mikrofon yedeğine izin ver</string>
+    <string name="settings_speaker_mic_summary">Bu yalnızca mikrofonu kaydeder. Diğer sesi duymak için hoparlörü kendiniz açın; garanti edilmez.</string>
+    <string name="language_title">Uygulama dili</string>
+    <string name="language_auto">Otomatik (sistem dili)</string>
+    <string name="theme_title">Tema</string>
+    <string name="diagnostics_title">Tanılama</string>
+    <string name="battery_title">Arka plan ve pil</string>
+    <string name="privacy_title">Gizlilik</string>
+    <string name="privacy_summary">Kayıtlar ve notlar bu uygulamanın özel depolama alanında kalır. Uygulamanın İnternet izni, analitiği, çökme raporu veya bulut eşitlemesi yoktur. Başka bir uygulama kopyayı yalnızca siz kayıt paylaştığınızda alır. Uygulamayı kaldırınca yerel dosyalar silinir.</string>
+    <string name="stop_recording">Kaydı durdur</string>
+    <string name="stop_monitoring">İzlemeyi durdur</string>
+    <string name="notification_recording_title">Kayıt yapılıyor</string>
+    <string name="notification_monitor_title">Arama izleme açık</string>
+</resources>

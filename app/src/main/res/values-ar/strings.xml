@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">التسجيلات</string>
+    <string name="nav_contacts">جهات الاتصال</string>
+    <string name="nav_search">بحث</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="hero_title">أرشيف المكالمات</string>
+    <string name="hero_subtitle">تبقى الملاحظات والتسجيلات الخاصة على هذا الجهاز.</string>
+    <string name="empty_recordings_title">لا توجد تسجيلات بعد</string>
+    <string name="empty_recordings_body">ستظهر هنا التسجيلات التي يستطيع الهاتف حفظها.</string>
+    <string name="search_hint">ابحث بالرقم أو الاسم أو الملاحظة أو الوسم</string>
+    <string name="search_no_results">لم يتم العثور على نتائج</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_incoming">واردة</string>
+    <string name="filter_outgoing">صادرة</string>
+    <string name="filter_favorites">المفضلة</string>
+    <string name="consent_title">قبل التسجيل</string>
+    <string name="consent_body">تختلف قوانين تسجيل المكالمات حسب المنطقة. احصل على الموافقة المطلوبة وأبلغ المشاركين. التطبيق ظاهر ولا يرسل التسجيلات خارج الجهاز إلا عند اختيارك التصدير.</string>
+    <string name="consent_accept">أفهم وأوافق</string>
+    <string name="permission_title">إعداد الأذونات</string>
+    <string name="permission_subtitle">يلزم كل إذن عند استخدام الميزة المرتبطة به فقط. يمكنك تغييره لاحقًا في إعدادات Android.</string>
+    <string name="permission_audio_title">الميكروفون</string>
+    <string name="permission_audio_body">مطلوب لتسجيل صوت الميكروفون؛ ولا يتيح صوت الطرف الآخر المحمي من Android.</string>
+    <string name="permission_phone_state_title">حالة الهاتف</string>
+    <string name="permission_phone_state_body">يكشف بدء المكالمة الخلوية وانتهائها.</string>
+    <string name="button_continue">متابعة</string>
+    <string name="button_later">ليس الآن</string>
+    <string name="settings_auto_record_title">التسجيل التلقائي</string>
+    <string name="settings_monitor_title">مراقبة المكالمات</string>
+    <string name="settings_speaker_mic_title">السماح بالنسخ الاحتياطي عبر الميكروفون</string>
+    <string name="settings_speaker_mic_summary">يسجل هذا الميكروفون فقط. شغّل مكبر الصوت بنفسك لسماع الطرف الآخر؛ لا يوجد ضمان.</string>
+    <string name="language_title">لغة التطبيق</string>
+    <string name="language_auto">تلقائي (لغة النظام)</string>
+    <string name="theme_title">المظهر</string>
+    <string name="diagnostics_title">التشخيص</string>
+    <string name="battery_title">الخلفية والبطارية</string>
+    <string name="privacy_title">الخصوصية</string>
+    <string name="privacy_summary">تبقى التسجيلات والملاحظات في مساحة التخزين الخاصة بالتطبيق. لا يمتلك التطبيق إذن الإنترنت ولا تحليلات أو تقارير أعطال أو مزامنة سحابية. لا يحصل تطبيق آخر على نسخة إلا عند مشاركة تسجيل. تُحذف الملفات المحلية عند إزالة التطبيق.</string>
+    <string name="stop_recording">إيقاف التسجيل</string>
+    <string name="stop_monitoring">إيقاف المراقبة</string>
+    <string name="notification_recording_title">جارٍ التسجيل</string>
+    <string name="notification_monitor_title">مراقبة المكالمات مفعّلة</string>
+</resources>

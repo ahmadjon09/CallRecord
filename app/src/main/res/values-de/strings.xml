@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">Aufnahmen</string>
+    <string name="nav_contacts">Kontakte</string>
+    <string name="nav_search">Suche</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="hero_title">Anrufarchiv</string>
+    <string name="hero_subtitle">Private Notizen und Aufnahmen bleiben auf diesem Gerät.</string>
+    <string name="empty_recordings_title">Noch keine Aufnahmen</string>
+    <string name="empty_recordings_body">Hier erscheinen Aufnahmen, die das Telefon speichern kann.</string>
+    <string name="search_hint">Nach Nummer, Name, Notiz oder Tag suchen</string>
+    <string name="search_no_results">Keine Treffer</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_incoming">Eingehend</string>
+    <string name="filter_outgoing">Ausgehend</string>
+    <string name="filter_favorites">Favoriten</string>
+    <string name="consent_title">Vor der Aufnahme</string>
+    <string name="consent_body">Die Gesetze zur Gesprächsaufzeichnung unterscheiden sich je nach Ort. Hole erforderliche Einwilligungen ein und informiere die Teilnehmenden. Die App bleibt sichtbar und sendet nichts vom Gerät, außer bei einem von dir gewählten Export.</string>
+    <string name="consent_accept">Verstanden und einverstanden</string>
+    <string name="permission_title">Berechtigungen einrichten</string>
+    <string name="permission_subtitle">Jede Berechtigung wird nur für die entsprechende Funktion benötigt. Du kannst sie später in den Android-Einstellungen ändern.</string>
+    <string name="permission_audio_title">Mikrofon</string>
+    <string name="permission_audio_body">Für Mikrofonaufnahmen nötig; gibt keinen Zugriff auf geschützte Gesprächs-Audioausgabe.</string>
+    <string name="permission_phone_state_title">Telefonstatus</string>
+    <string name="permission_phone_state_body">Erkennt Beginn und Ende eines Mobilfunkanrufs.</string>
+    <string name="button_continue">Weiter</string>
+    <string name="button_later">Nicht jetzt</string>
+    <string name="settings_auto_record_title">Automatische Aufnahme</string>
+    <string name="settings_monitor_title">Anrufüberwachung</string>
+    <string name="settings_speaker_mic_title">Mikrofon-Notlösung erlauben</string>
+    <string name="settings_speaker_mic_summary">Diese Option nimmt nur das Mikrofon auf. Aktiviere den Lautsprecher selbst, wenn die andere Stimme hörbar sein soll; keine Garantie.</string>
+    <string name="language_title">App-Sprache</string>
+    <string name="language_auto">Automatisch (Systemsprache)</string>
+    <string name="theme_title">Design</string>
+    <string name="diagnostics_title">Diagnose</string>
+    <string name="battery_title">Hintergrund und Akku</string>
+    <string name="privacy_title">Datenschutz</string>
+    <string name="privacy_summary">Aufnahmen und Notizen bleiben im privaten Speicher dieser App. Die App hat keine Internetberechtigung, Analyse, Absturzberichte oder Cloud-Synchronisierung. Eine andere App erhält erst dann eine Kopie, wenn du eine Aufnahme teilst. Bei Deinstallation werden lokale Dateien entfernt.</string>
+    <string name="stop_recording">Aufnahme stoppen</string>
+    <string name="stop_monitoring">Überwachung stoppen</string>
+    <string name="notification_recording_title">Aufnahme läuft</string>
+    <string name="notification_monitor_title">Anrufüberwachung aktiv</string>
+</resources>

@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible app or build issue without sharing personal call data.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach call recordings, phone numbers, contact names, screenshots with personal data, keystore files, or unredacted logs.** This is a public repository.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version / build
+      placeholder: 0.1.0-debug
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device manufacturer and model
+      placeholder: Manufacturer and model only; do not include IMEI or serial number
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and API level
+      placeholder: Android 14 / API 34
+    validations:
+      required: true
+  - type: input
+    id: dialer
+    attributes:
+      label: Default dialer (if relevant)
+      placeholder: OEM Phone, Google Phone, or another dialer
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed personal data and did not attach audio, phone numbers, contacts, secrets, or signing keys.
+          required: true

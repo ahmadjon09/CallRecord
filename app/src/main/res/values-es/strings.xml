@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">Grabaciones</string>
+    <string name="nav_contacts">Contactos</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="hero_title">Archivo de llamadas</string>
+    <string name="hero_subtitle">Las notas y grabaciones privadas permanecen en este dispositivo.</string>
+    <string name="empty_recordings_title">Aún no hay grabaciones</string>
+    <string name="empty_recordings_body">Aquí aparecerán las grabaciones que el teléfono pueda guardar.</string>
+    <string name="search_hint">Busca por número, nombre, nota o etiqueta</string>
+    <string name="search_no_results">No se encontraron resultados</string>
+    <string name="filter_all">Todo</string>
+    <string name="filter_incoming">Entrantes</string>
+    <string name="filter_outgoing">Salientes</string>
+    <string name="filter_favorites">Favoritos</string>
+    <string name="consent_title">Antes de grabar</string>
+    <string name="consent_body">Las leyes sobre grabación varían según el lugar. Obtén el consentimiento necesario e informa a los participantes. La app no se oculta ni envía grabaciones fuera del dispositivo salvo que las exportes.</string>
+    <string name="consent_accept">Entiendo y acepto</string>
+    <string name="permission_title">Configurar permisos</string>
+    <string name="permission_subtitle">Cada permiso solo es necesario para la función correspondiente. Puedes cambiarlo más tarde en Ajustes de Android.</string>
+    <string name="permission_audio_title">Micrófono</string>
+    <string name="permission_audio_body">Necesario para grabar el micrófono; no desbloquea el audio protegido de la otra parte.</string>
+    <string name="permission_phone_state_title">Estado del teléfono</string>
+    <string name="permission_phone_state_body">Detecta el inicio y el fin de una llamada móvil.</string>
+    <string name="button_continue">Continuar</string>
+    <string name="button_later">Ahora no</string>
+    <string name="settings_auto_record_title">Grabación automática</string>
+    <string name="settings_monitor_title">Supervisión de llamadas</string>
+    <string name="settings_speaker_mic_title">Permitir respaldo por micrófono</string>
+    <string name="settings_speaker_mic_summary">Esto graba solo el micrófono. Activa el altavoz tú mismo para oír a la otra persona; no se garantiza.</string>
+    <string name="language_title">Idioma de la app</string>
+    <string name="language_auto">Automático (idioma del sistema)</string>
+    <string name="theme_title">Tema</string>
+    <string name="diagnostics_title">Diagnóstico</string>
+    <string name="battery_title">Segundo plano y batería</string>
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_summary">Las grabaciones y las notas permanecen en el almacenamiento privado de esta aplicación. No hay permiso de Internet, analítica, informes de fallos ni sincronización en la nube. Otra aplicación solo recibe una copia cuando compartes una grabación. Al desinstalar, se eliminan los archivos locales.</string>
+    <string name="stop_recording">Detener grabación</string>
+    <string name="stop_monitoring">Detener supervisión</string>
+    <string name="notification_recording_title">Grabando</string>
+    <string name="notification_monitor_title">Supervisión de llamadas activa</string>
+</resources>

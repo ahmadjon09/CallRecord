@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" role="img" aria-label="OvozDaftar feature graphic">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111A2B"/><stop offset="1" stop-color="#293A63"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8293FF"/><stop offset="1" stop-color="#43C2BA"/></linearGradient></defs>
+  <rect width="1024" height="500" rx="32" fill="url(#bg)"/>
+  <g transform="translate(660 46) scale(.79)"><rect width="512" height="512" rx="120" fill="#DCE7FF"/><path d="M132 123c0-17 14-31 31-31h186c17 0 31 14 31 31v268c0 17-14 31-31 31H163c-17 0-31-14-31-31z" fill="#17263F"/><path d="M174 149h75v216h-75zM263 149h75v216h-75z" fill="#F3F6FF"/><g fill="url(#wave)"><rect x="190" y="235" width="13" height="43" rx="6"/><rect x="212" y="211" width="13" height="91" rx="6"/><rect x="234" y="229" width="10" height="55" rx="5"/><rect x="275" y="229" width="10" height="55" rx="5"/><rect x="293" y="199" width="13" height="115" rx="6"/><rect x="315" y="220" width="13" height="73" rx="6"/></g></g>
+  <text x="72" y="188" font-family="sans-serif" font-size="56" font-weight="700" fill="#F3F6FF">OvozDaftar</text>
+  <text x="76" y="243" font-family="sans-serif" font-size="24" fill="#B9C6E8">Private call archive</text>
+  <path d="M76 289h360" stroke="url(#wave)" stroke-width="5" stroke-linecap="round"/>
+  <text x="76" y="345" font-family="sans-serif" font-size="20" fill="#E1E8FF">Search · organize · keep on-device</text>
+  <text x="76" y="385" font-family="sans-serif" font-size="16" fill="#A9B6D4">Never hidden. No cloud by default.</text>
+</svg>

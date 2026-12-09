@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">Ёзувлар</string>
+    <string name="nav_contacts">Контактлар</string>
+    <string name="nav_search">Қидирув</string>
+    <string name="nav_settings">Созламалар</string>
+    <string name="hero_title">Қўнғироқлар архиви</string>
+    <string name="hero_subtitle">Шахсий қайдлар ва ёзувлар фақат шу қурилмада сақланади.</string>
+    <string name="empty_recordings_title">Ҳозирча ёзув йўқ</string>
+    <string name="empty_recordings_body">Телефонингиз ёзиб ола олган ёзувлар шу ерда кўринади.</string>
+    <string name="search_hint">Рақам, исм, изоҳ ёки тег бўйича қидиринг</string>
+    <string name="search_no_results">Ҳеч нарса топилмади</string>
+    <string name="filter_all">Барчаси</string>
+    <string name="filter_incoming">Кирувчи</string>
+    <string name="filter_outgoing">Чиқувчи</string>
+    <string name="filter_favorites">Севимлилар</string>
+    <string name="consent_title">Ёзишдан олдин</string>
+    <string name="consent_body">Қўнғироқни ёзиш қонунлари ҳудудга қараб фарқ қилади. Керакли розиликни олинг ва суҳбатдошларни хабардор қилинг. Илова яширин ишламайди ва танланган экспортдан ташқари ёзувларни қурилмадан юбормайди.</string>
+    <string name="consent_accept">Тушундим ва розиман</string>
+    <string name="permission_title">Рухсатларни созлаш</string>
+    <string name="permission_subtitle">Ҳар бир рухсат фақат тегишли функцияни ишлатганда керак бўлади. Кейин Android созламаларида ўзгартиришингиз мумкин.</string>
+    <string name="permission_audio_title">Микрофон</string>
+    <string name="permission_audio_body">Микрофон орқали ёзиш учун керак. Бу рухсат Android ҳимоялаган қўнғироқнинг нариги томон аудиосини очмайди.</string>
+    <string name="permission_phone_state_title">Телефон ҳолати</string>
+    <string name="permission_phone_state_body">Уяли қўнғироқ бошлангани ва тугаганини аниқлайди.</string>
+    <string name="button_continue">Давом этиш</string>
+    <string name="button_later">Ҳозир эмас</string>
+    <string name="settings_auto_record_title">Автоматик ёзиш</string>
+    <string name="settings_monitor_title">Қўнғироқларни кузатиш</string>
+    <string name="settings_speaker_mic_title">Микрофон захирасига рухсат бериш</string>
+    <string name="settings_speaker_mic_summary">Бу фақат микрофонни ёзади. Нариги овоз эшитилиши учун карнайни ўзингиз ёқинг; натижа кафолатланмайди.</string>
+    <string name="language_title">Илова тили</string>
+    <string name="language_auto">Автоматик (тизим тили)</string>
+    <string name="theme_title">Мавзу</string>
+    <string name="diagnostics_title">Ташхис</string>
+    <string name="battery_title">Батарея ва фон режими</string>
+    <string name="privacy_title">Махфийлик</string>
+    <string name="privacy_summary">Ёзув ва қайдлар илованинг хусусий хотирасида сақланади. Интернет рухсати, таҳлил, хатолар ҳисоботи ёки булут синхронлашуви йўқ. Ёзув фақат сиз улашганингизда бошқа иловага нусхаланади. Иловани ўчирсангиз, маҳаллий файллар ҳам ўчади.</string>
+    <string name="stop_recording">Ёзишни тўхтатиш</string>
+    <string name="stop_monitoring">Кузатишни тўхтатиш</string>
+    <string name="notification_recording_title">Ёзув олинмоқда</string>
+    <string name="notification_monitor_title">Қўнғироқ кузатуви ёқилган</string>
+</resources>

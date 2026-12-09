@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OvozDaftar</string>
+    <string name="nav_recordings">Сабтҳо</string>
+    <string name="nav_contacts">Тамосҳо</string>
+    <string name="nav_search">Ҷустуҷӯ</string>
+    <string name="nav_settings">Танзимот</string>
+    <string name="hero_title">Бойгонии зангҳо</string>
+    <string name="hero_subtitle">Ёддоштҳо ва сабтҳои шахсӣ танҳо дар ҳамин дастгоҳ мемонанд.</string>
+    <string name="empty_recordings_title">Ҳоло сабт нест</string>
+    <string name="empty_recordings_body">Сабтҳое, ки телефон нигоҳ дошта метавонад, дар ин ҷо пайдо мешаванд.</string>
+    <string name="search_hint">Ҷустуҷӯ аз рӯи рақам, ном, ёддошт ё барчасп</string>
+    <string name="search_no_results">Натиҷа нест</string>
+    <string name="filter_all">Ҳама</string>
+    <string name="filter_incoming">Даромад</string>
+    <string name="filter_outgoing">Баромад</string>
+    <string name="filter_favorites">Дӯстдошта</string>
+    <string name="consent_title">Пеш аз сабт</string>
+    <string name="consent_body">Қонунҳои сабти занг аз минтақа вобастаанд. Розигии заруриро гиред ва иштирокчиёнро огоҳ кунед. Барнома пинҳон намешавад ва ғайр аз содироти интихобкардаи шумо файл намефиристад.</string>
+    <string name="consent_accept">Фаҳмидам ва розӣ ҳастам</string>
+    <string name="permission_title">Танзими иҷозатҳо</string>
+    <string name="permission_subtitle">Ҳар иҷозат танҳо барои хусусияти дахлдор лозим аст. Баъдтар онро дар танзимоти Android иваз мекунед.</string>
+    <string name="permission_audio_title">Микрофон</string>
+    <string name="permission_audio_body">Барои сабти микрофон лозим аст; садои муҳофизатшудаи тарафи дигари зангро дастрас намекунад.</string>
+    <string name="permission_phone_state_title">Ҳолати телефон</string>
+    <string name="permission_phone_state_body">Оғоз ва анҷоми занги мобилиро муайян мекунад.</string>
+    <string name="button_continue">Идома</string>
+    <string name="button_later">Ҳоло не</string>
+    <string name="settings_auto_record_title">Сабти худкор</string>
+    <string name="settings_monitor_title">Назорати занг</string>
+    <string name="settings_speaker_mic_title">Иҷозати сабти микрофон</string>
+    <string name="settings_speaker_mic_summary">Ин танҳо микрофонро сабт мекунад. Барои шунидани тарафи дигар баландгӯякро худатон фаъол кунед; кафолат нест.</string>
+    <string name="language_title">Забони барнома</string>
+    <string name="language_auto">Худкор (забони система)</string>
+    <string name="theme_title">Намуди зоҳирӣ</string>
+    <string name="diagnostics_title">Ташхис</string>
+    <string name="battery_title">Замина ва батарея</string>
+    <string name="privacy_title">Махфият</string>
+    <string name="privacy_summary">Сабтҳо ва қайдҳо дар захираи хусусии ҳамин барнома мемонанд. Барнома иҷозати Интернет, таҳлил, гузориши садама ё ҳамоҳангсозии абрӣ надорад. Барномаи дигар нусхаро танҳо вақте мегирад, ки шумо сабтро мубодила мекунед. Ҳангоми нест кардани барнома файлҳои маҳаллӣ низ пок мешаванд.</string>
+    <string name="stop_recording">Қатъи сабт</string>
+    <string name="stop_monitoring">Қатъи назорат</string>
+    <string name="notification_recording_title">Сабт идома дорад</string>
+    <string name="notification_monitor_title">Назорати занг фаъол аст</string>
+</resources>

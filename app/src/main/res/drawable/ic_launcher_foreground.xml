@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Original notebook + sound-wave mark, kept inside the 66dp adaptive-icon safe area. -->
+    <path android:fillColor="#17263F" android:pathData="M27,26c0,-3.3 2.7,-6 6,-6h42c3.3,0 6,2.7 6,6v56c0,3.3 -2.7,6 -6,6H33c-3.3,0 -6,-2.7 -6,-6z" />
+    <path android:fillColor="#EAF0FF" android:pathData="M35,31h18v47H35zM55,31h18v47H55z" />
+    <path android:fillColor="#5265D6" android:pathData="M39,53h3v8h-3zM44,47h3v20h-3zM49,51h2v12h-2zM58,51h2v12h-2zM63,44h3v26h-3zM68,49h3v16h-3z" />
+    <path android:fillColor="#D6DEFF" android:pathData="M35,34h18v2H35zM55,34h18v2H55zM35,74h18v2H35zM55,74h18v2H55z" />
+</vector>

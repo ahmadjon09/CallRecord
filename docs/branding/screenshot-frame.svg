@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 900" role="img" aria-label="Reusable phone screenshot frame">
+  <rect x="4" y="4" width="432" height="892" rx="48" fill="#17263F"/>
+  <rect x="15" y="15" width="410" height="870" rx="39" fill="#F7F8FC"/>
+  <rect x="160" y="23" width="120" height="20" rx="10" fill="#17263F"/>
+  <rect x="29" y="54" width="382" height="800" rx="20" fill="#FFFFFF" stroke="#DDE2EF" stroke-width="2"/>
+  <text x="220" y="470" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7D879C">Replace this panel with a real device screenshot</text>
+  <rect x="174" y="862" width="92" height="5" rx="3" fill="#8290A5"/>
+</svg>
