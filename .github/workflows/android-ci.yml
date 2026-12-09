@@ -68,7 +68,7 @@ jobs:
           fi
           exit "$status"
 
-      - name: Report unit test failures
+      - name: Report test and lint failures
         if: failure()
         shell: bash
         run: |
@@ -78,7 +78,8 @@ jobs:
           import xml.etree.ElementTree as ET
 
           newline = chr(10)
-          found = False
+          summary_path = os.environ['GITHUB_STEP_SUMMARY']
+          found_tests = False
           for path in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
               root = ET.parse(path).getroot()
               for case in root.iter('testcase'):
@@ -86,16 +87,39 @@ jobs:
                       failure = case.find(tag)
                       if failure is None:
                           continue
-                      found = True
+                      found_tests = True
                       name = f"{case.get('classname', '')}.{case.get('name', '')}"
                       details = newline.join(part for part in (failure.get('message', ''), failure.text or '') if part).strip()
                       message = f"{name}: {details}"[:5000]
                       escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
                       print(f'::error title=Unit test failure::{escaped}')
-                      with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                      with open(summary_path, 'a', encoding='utf-8') as summary:
                           summary.write('### Unit test failure: `' + name + '`' + newline * 2 + '```text' + newline + details + newline + '```' + newline)
-          if not found:
+          if not found_tests:
               print('No JUnit XML failure entries were found.')
+
+          found_lint = False
+          lint_paths = glob.glob('app/build/**/*lint-results*.xml', recursive=True)
+          for path in lint_paths:
+              root = ET.parse(path).getroot()
+              for issue in root.findall('issue'):
+                  if issue.get('severity', '').lower() not in ('error', 'fatal'):
+                      continue
+                  found_lint = True
+                  issue_id = issue.get('id', 'Unknown')
+                  message = issue.get('message', 'No lint message')
+                  location = issue.find('location')
+                  source = location.get('file', '') if location is not None else ''
+                  line = location.get('line', '1') if location is not None else '1'
+                  if source and os.path.isabs(source):
+                      source = os.path.relpath(source, os.getcwd())
+                  escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                  properties = f' file={source},line={line}' if source else ''
+                  print(f'::error{properties} title=Android lint {issue_id}::{escaped}')
+                  with open(summary_path, 'a', encoding='utf-8') as summary:
+                      summary.write(f'- **{issue_id}** `{source}:{line}` — {message}' + newline)
+          if not found_lint:
+              print('No Android lint error entries were found.')
           PY
 
       - name: Verify built APKs have no Internet permission
