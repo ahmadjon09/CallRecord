@@ -20,9 +20,9 @@ OvozDaftar does **not** use root, Shizuku, Accessibility-based capture, hidden r
 ## Requirements and build
 
 - Minimum Android API: **24** (Android 7.0).
-- Compile/target API: **37**.
+- Compile SDK: **API 37.1**; target SDK: **API 37**.
 - JDK: **17**.
-- Android SDK platform 37 and the build tools required by the Android Gradle Plugin.
+- Android SDK platform 37.1 and the build tools required by the Android Gradle Plugin.
 
 ```sh
 ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

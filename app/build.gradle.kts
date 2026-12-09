@@ -12,6 +12,7 @@ val releaseVersionCode = providers.gradleProperty("versionCode").orElse("1").get
 android {
     namespace = "uz.ovozdaftar.app"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "uz.ovozdaftar.app"
