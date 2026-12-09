@@ -12,8 +12,35 @@ jobs:
     name: Check dependency changes
     runs-on: ubuntu-latest
     steps:
+      - name: Check whether the base already has Gradle manifests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: |
+            app/build.gradle
+            app/build.gradle.kts
+            build.gradle
+            build.gradle.kts
+            gradle/libs.versions.toml
+          sparse-checkout-cone-mode: false
+
+      - name: Detect a dependency baseline
+        id: baseline
+        shell: bash
+        run: |
+          if [[ -f app/build.gradle || -f app/build.gradle.kts || -f build.gradle || -f build.gradle.kts || -f gradle/libs.versions.toml ]]; then
+            echo 'has_gradle_manifest=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'has_gradle_manifest=false' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Review dependency diff
+        if: ${{ steps.baseline.outputs.has_gradle_manifest == 'true' }}
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           comment-summary-in-pr: never
+
+      - name: Explain initial dependency baseline
+        if: ${{ steps.baseline.outputs.has_gradle_manifest != 'true' }}
+        run: echo 'No Gradle dependency manifest exists on the base branch yet; dependency review will run on later dependency-changing PRs.'
