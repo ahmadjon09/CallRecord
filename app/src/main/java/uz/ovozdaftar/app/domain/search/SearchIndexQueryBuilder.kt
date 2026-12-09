@@ -42,8 +42,22 @@ object SearchIndexQueryBuilder {
         .replace(oApostrophePattern, "oʻ")
         .replace(gApostrophePattern, "gʻ")
 
-    private fun normalizeDiacritics(value: String): String = Normalizer.normalize(value, Normalizer.Form.NFD)
-        .filterNot { Character.getType(it) == Character.NON_SPACING_MARK.toInt() }
+    private fun normalizeDiacritics(value: String): String {
+        val decomposed = Normalizer.normalize(value, Normalizer.Form.NFD)
+        val normalized = buildString(decomposed.length) {
+            var previousBaseIsCyrillic = false
+            decomposed.forEach { char ->
+                if (Character.getType(char) == Character.NON_SPACING_MARK.toInt()) {
+                    // Keep canonical marks on Cyrillic letters such as й, ё, and ў for transliteration.
+                    if (previousBaseIsCyrillic) append(char)
+                } else {
+                    append(char)
+                    previousBaseIsCyrillic = Character.UnicodeScript.of(char.code) == Character.UnicodeScript.CYRILLIC
+                }
+            }
+        }
+        return Normalizer.normalize(normalized, Normalizer.Form.NFC)
+    }
 
     private object ScriptSearchNormalizer {
         private val latinToCyrillic = mapOf(

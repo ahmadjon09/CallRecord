@@ -30,10 +30,13 @@ class SearchIndexQueryBuilderTest {
     fun buildsUzbekLatinAndCyrillicSearchVariants() {
         val latin = SearchIndexQueryBuilder.build("Oʻzbekiston")
         val cyrillic = SearchIndexQueryBuilder.build("Ўзбекистон")
+        val cyrillicWithBrevityMarks = SearchIndexQueryBuilder.build("Йўл")
         assertNotNull(latin)
         assertNotNull(cyrillic)
+        assertNotNull(cyrillicWithBrevityMarks)
         assertTrue(latin!!.contains("\"ўзбекистон\"*"))
         assertTrue(cyrillic!!.contains("\"ozbekiston\"*"))
+        assertTrue(cyrillicWithBrevityMarks!!.contains("\"yol\"*"))
     }
 
     @Test
