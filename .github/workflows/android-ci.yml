@@ -48,7 +48,22 @@ jobs:
           dependency-graph: disabled
 
       - name: Run unit tests, lint, and APK builds
-        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/gradle-ci.log"
+          status=${PIPESTATUS[0]}
+          if (( status != 0 )); then
+            {
+              echo '### Gradle failure output (last 100 lines)'
+              echo '```text'
+              tail -n 100 "$RUNNER_TEMP/gradle-ci.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            message="$(tail -n 25 "$RUNNER_TEMP/gradle-ci.log" | tr '\r\n' '  ' | cut -c1-6000 | sed 's/%/%25/g')"
+            printf '::error title=Gradle diagnostics::%s\n' "$message"
+          fi
+          exit "$status"
 
       - name: Verify built APKs have no Internet permission
         run: scripts/verify_apk_permissions.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk

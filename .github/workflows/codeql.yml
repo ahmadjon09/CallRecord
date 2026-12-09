@@ -44,7 +44,25 @@ jobs:
         uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: java
-          build-mode: autobuild
+          build-mode: manual
+
+      - name: Build Kotlin and Java sources with Gradle
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/codeql-build.log"
+          status=${PIPESTATUS[0]}
+          if (( status != 0 )); then
+            {
+              echo '### CodeQL build failure output (last 100 lines)'
+              echo '```text'
+              tail -n 100 "$RUNNER_TEMP/codeql-build.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            message="$(tail -n 25 "$RUNNER_TEMP/codeql-build.log" | tr '\r\n' '  ' | cut -c1-6000 | sed 's/%/%25/g')"
+            printf '::error title=CodeQL build diagnostics::%s\n' "$message"
+          fi
+          exit "$status"
 
       - name: Analyze
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
