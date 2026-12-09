@@ -89,6 +89,7 @@ jobs:
           import glob
           import os
           from pathlib import Path
+          import re
           import xml.etree.ElementTree as ET
 
           newline = chr(10)
@@ -137,8 +138,31 @@ jobs:
                       print(f'::error{properties} title=Android lint {issue_id}::{escaped}')
                       with open(summary_path, 'a', encoding='utf-8') as summary:
                           summary.write(f'- **{issue_id}** `{source}:{line}` — {message}' + newline)
+          reported_lint = set()
+          text_reports = list(Path('app/build').rglob('lint-results*.txt'))
+          for path in text_reports:
+              for report_line in path.read_text(encoding='utf-8', errors='replace').splitlines():
+                  match = re.match(r'^(.*):(\d+):\s*(?:Error|Fatal):\s*(.*)$', report_line)
+                  if match is None:
+                      continue
+                  source, line, message = match.groups()
+                  issue_match = re.search(r'\s+\[([A-Za-z0-9_]+)\]\s*$', message)
+                  issue_id = issue_match.group(1) if issue_match else 'Unknown'
+                  if issue_match:
+                      message = message[:issue_match.start()].rstrip()
+                  if os.path.isabs(source):
+                      source = os.path.relpath(source, os.getcwd())
+                  key = (source, line, issue_id, message)
+                  if key in reported_lint:
+                      continue
+                  reported_lint.add(key)
+                  found_lint = True
+                  escaped = message.replace('%', '%25').replace(chr(13), '%0D').replace(newline, '%0A')
+                  print(f'::error file={source},line={line} title=Android lint {issue_id}::{escaped}')
+                  with open(summary_path, 'a', encoding='utf-8') as summary:
+                      summary.write(f'- **{issue_id}** `{source}:{line}` — {message}' + newline)
           if not found_lint:
-              names = ', '.join(str(path) for path in lint_reports) or 'no XML issues report found'
+              names = ', '.join(str(path) for path in lint_reports + text_reports) or 'no XML/text lint report found'
               print(f'::error title=Lint report discovery::{names}')
           PY
 

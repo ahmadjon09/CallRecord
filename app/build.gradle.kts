@@ -63,6 +63,7 @@ android {
     lint {
         abortOnError = true
         checkReleaseBuilds = true
+        textReport = true
         warningsAsErrors = false
     }
 
