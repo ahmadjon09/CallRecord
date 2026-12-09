@@ -4,8 +4,8 @@
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_recent"
         android:shortcutId="recent_recording"
-        android:shortLabel="@string/shortcut_recent"
-        android:longLabel="@string/shortcut_recent">
+        android:shortcutShortLabel="@string/shortcut_recent"
+        android:shortcutLongLabel="@string/shortcut_recent">
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="uz.ovozdaftar.app.MainActivity"
@@ -18,8 +18,8 @@
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_search"
         android:shortcutId="search_recordings"
-        android:shortLabel="@string/shortcut_search"
-        android:longLabel="@string/shortcut_search">
+        android:shortcutShortLabel="@string/shortcut_search"
+        android:shortcutLongLabel="@string/shortcut_search">
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="uz.ovozdaftar.app.MainActivity"
