@@ -48,10 +48,6 @@
     <string name="settings_monitor_summary">Start a visible foreground service from this screen. Android may stop it or require you to reopen the app after reboot.</string>
     <string name="settings_speaker_mic_title">Allow microphone fallback</string>
     <string name="settings_speaker_mic_summary">This records microphone input only. Turn on the phone speaker yourself if you want the other voice to be audible; it is not guaranteed.</string>
-    <string name="settings_noise_title">Noise reduction</string>
-    <string name="settings_noise_summary">Use the device noise suppressor when available.</string>
-    <string name="settings_gain_title">Automatic gain</string>
-    <string name="settings_gain_summary">Use the device automatic-gain effect when available.</string>
     <string name="settings_bitrate_title">Audio bitrate</string>
     <string name="settings_bitrate_summary">AAC quality and storage trade-off. Higher bitrates use more space.</string>
     <string name="settings_storage_title">Local storage</string>

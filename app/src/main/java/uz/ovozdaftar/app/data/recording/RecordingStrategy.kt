@@ -2,8 +2,6 @@ package uz.ovozdaftar.app.data.recording
 
 import android.content.Context
 import android.media.MediaRecorder
-import android.media.audiofx.AutomaticGainControl
-import android.media.audiofx.NoiseSuppressor
 import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
@@ -27,8 +25,6 @@ data class CaptureCapability(
 
 data class RecorderOptions(
     val bitrate: Int = 64_000,
-    val noiseReduction: Boolean = true,
-    val automaticGain: Boolean = true,
 )
 
 interface ActiveCapture {
@@ -96,8 +92,6 @@ private object MediaRecorderCapture {
             @Suppress("DEPRECATION")
             MediaRecorder()
         }
-        var noiseSuppressor: NoiseSuppressor? = null
-        var automaticGainControl: AutomaticGainControl? = null
         try {
             recorder.setAudioSource(source)
             recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
@@ -106,21 +100,9 @@ private object MediaRecorderCapture {
             recorder.setAudioSamplingRate(44_100)
             recorder.setOutputFile(output.fileDescriptor)
             recorder.prepare()
-            if (options.noiseReduction && NoiseSuppressor.isAvailable()) {
-                noiseSuppressor = runCatching {
-                    NoiseSuppressor.create(recorder.audioSessionId)?.apply { enabled = true }
-                }.getOrNull()
-            }
-            if (options.automaticGain && AutomaticGainControl.isAvailable()) {
-                automaticGainControl = runCatching {
-                    AutomaticGainControl.create(recorder.audioSessionId)?.apply { enabled = true }
-                }.getOrNull()
-            }
             recorder.start()
-            return MediaRecorderActiveCapture(recorder, output, noiseSuppressor, automaticGainControl)
+            return MediaRecorderActiveCapture(recorder, output)
         } catch (error: Throwable) {
-            runCatching { noiseSuppressor?.release() }
-            runCatching { automaticGainControl?.release() }
             runCatching { recorder.release() }
             output.discard()
             throw error
@@ -131,8 +113,6 @@ private object MediaRecorderCapture {
 private class MediaRecorderActiveCapture(
     private val recorder: MediaRecorder,
     private val output: RecordingOutput,
-    private val noiseSuppressor: NoiseSuppressor?,
-    private val automaticGainControl: AutomaticGainControl?,
 ) : ActiveCapture {
     override val outputUri: String = output.uri.toString()
     private var completed = false
@@ -144,13 +124,9 @@ private class MediaRecorderActiveCapture(
             recorder.stop()
             recorder.reset()
             recorder.release()
-            noiseSuppressor?.release()
-            automaticGainControl?.release()
             return output.publish().toString()
         } catch (error: Throwable) {
             runCatching { recorder.release() }
-            runCatching { noiseSuppressor?.release() }
-            runCatching { automaticGainControl?.release() }
             runCatching { output.discard() }
             throw error
         }
@@ -162,8 +138,6 @@ private class MediaRecorderActiveCapture(
         runCatching { recorder.stop() }
         runCatching { recorder.reset() }
         runCatching { recorder.release() }
-        runCatching { noiseSuppressor?.release() }
-        runCatching { automaticGainControl?.release() }
         output.discard()
     }
 }

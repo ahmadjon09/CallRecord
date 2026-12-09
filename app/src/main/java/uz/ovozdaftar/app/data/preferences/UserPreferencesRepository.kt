@@ -25,8 +25,6 @@ class UserPreferencesRepository @Inject constructor(
         val monitoringEnabled = booleanPreferencesKey("monitoring_enabled")
         val autoRecordEnabled = booleanPreferencesKey("auto_record_enabled")
         val speakerMicAllowed = booleanPreferencesKey("speaker_mic_allowed")
-        val noiseReduction = booleanPreferencesKey("noise_reduction")
-        val automaticGain = booleanPreferencesKey("automatic_gain")
         val appLockEnabled = booleanPreferencesKey("app_lock_enabled")
         val retentionDays = intPreferencesKey("retention_days")
         val audioBitrate = intPreferencesKey("audio_bitrate")
@@ -43,8 +41,6 @@ class UserPreferencesRepository @Inject constructor(
                 monitoringEnabled = preferences[Keys.monitoringEnabled] ?: false,
                 autoRecordEnabled = preferences[Keys.autoRecordEnabled] ?: false,
                 speakerMicAllowed = preferences[Keys.speakerMicAllowed] ?: false,
-                noiseReduction = preferences[Keys.noiseReduction] ?: true,
-                automaticGain = preferences[Keys.automaticGain] ?: true,
                 appLockEnabled = preferences[Keys.appLockEnabled] ?: false,
                 retentionDays = preferences[Keys.retentionDays] ?: 0,
                 audioBitrate = preferences[Keys.audioBitrate] ?: 64_000,
@@ -58,8 +54,6 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setMonitoringEnabled(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.monitoringEnabled] = enabled }
     suspend fun setAutoRecordEnabled(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.autoRecordEnabled] = enabled }
     suspend fun setSpeakerMicAllowed(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.speakerMicAllowed] = enabled }
-    suspend fun setNoiseReduction(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.noiseReduction] = enabled }
-    suspend fun setAutomaticGain(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.automaticGain] = enabled }
     suspend fun setAppLockEnabled(enabled: Boolean) = context.userSettingsStore.edit { it[Keys.appLockEnabled] = enabled }
     suspend fun setRetentionDays(days: Int) = context.userSettingsStore.edit { it[Keys.retentionDays] = days.coerceAtLeast(0) }
     suspend fun setAudioBitrate(bitsPerSecond: Int) = context.userSettingsStore.edit { it[Keys.audioBitrate] = bitsPerSecond.coerceIn(32_000, 128_000) }
@@ -80,8 +74,6 @@ data class UserSettings(
     val monitoringEnabled: Boolean = false,
     val autoRecordEnabled: Boolean = false,
     val speakerMicAllowed: Boolean = false,
-    val noiseReduction: Boolean = true,
-    val automaticGain: Boolean = true,
     val appLockEnabled: Boolean = false,
     /** 0 disables automatic cleanup. */
     val retentionDays: Int = 0,

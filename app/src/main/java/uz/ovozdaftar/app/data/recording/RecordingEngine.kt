@@ -50,7 +50,7 @@ class RecordingEngine @Inject constructor(
                 continue
             }
             val capture = try {
-                strategy.start(output, RecorderOptions(settings.audioBitrate, settings.noiseReduction, settings.automaticGain))
+                strategy.start(output, RecorderOptions(settings.audioBitrate))
             } catch (cancelled: CancellationException) {
                 output.discard()
                 throw cancelled

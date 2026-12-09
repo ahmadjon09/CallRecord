@@ -26,8 +26,6 @@ class RootViewModel @Inject constructor(
     fun setAutoRecord(enabled: Boolean) = viewModelScope.launch { preferences.setAutoRecordEnabled(enabled) }
     fun setMonitoring(enabled: Boolean) = viewModelScope.launch { preferences.setMonitoringEnabled(enabled) }
     fun setMicFallback(enabled: Boolean) = viewModelScope.launch { preferences.setSpeakerMicAllowed(enabled) }
-    fun setNoiseReduction(enabled: Boolean) = viewModelScope.launch { preferences.setNoiseReduction(enabled) }
-    fun setAutomaticGain(enabled: Boolean) = viewModelScope.launch { preferences.setAutomaticGain(enabled) }
     fun setAppLockEnabled(enabled: Boolean) = viewModelScope.launch { preferences.setAppLockEnabled(enabled) }
     fun setRetentionDays(days: Int) = viewModelScope.launch { preferences.setRetentionDays(days) }
     fun setBitrate(bitsPerSecond: Int) = viewModelScope.launch { preferences.setAudioBitrate(bitsPerSecond) }

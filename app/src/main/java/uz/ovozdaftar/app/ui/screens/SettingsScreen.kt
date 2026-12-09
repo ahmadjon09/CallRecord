@@ -190,18 +190,6 @@ fun SettingsScreen(
                         }
                     },
                 )
-                SettingSwitch(
-                    title = stringResource(R.string.settings_noise_title),
-                    summary = stringResource(R.string.settings_noise_summary),
-                    checked = settings.noiseReduction,
-                    onCheckedChange = rootViewModel::setNoiseReduction,
-                )
-                SettingSwitch(
-                    title = stringResource(R.string.settings_gain_title),
-                    summary = stringResource(R.string.settings_gain_summary),
-                    checked = settings.automaticGain,
-                    onCheckedChange = rootViewModel::setAutomaticGain,
-                )
                 Text(stringResource(R.string.settings_bitrate_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(R.string.settings_bitrate_summary), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(value = settings.audioBitrate.toFloat(), onValueChange = { rootViewModel.setBitrate(it.toInt()) }, valueRange = 32_000f..128_000f, steps = 5)
