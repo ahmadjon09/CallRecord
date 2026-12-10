@@ -53,7 +53,8 @@ jobs:
         shell: bash
         run: |
           set +e
-          ./gradlew --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/codeql-build.log"
+          # Force compiler tasks to run so CodeQL captures source even when Gradle caches are warm.
+          ./gradlew --no-daemon --stacktrace --rerun-tasks :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/codeql-build.log"
           status=${PIPESTATUS[0]}
           if (( status != 0 )); then
             {
