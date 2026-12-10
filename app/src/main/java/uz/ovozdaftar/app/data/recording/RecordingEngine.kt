@@ -55,6 +55,7 @@ class RecordingEngine @Inject constructor(
                 output.discard()
                 throw cancelled
             } catch (_: Exception) {
+                output.discard()
                 continue
             }
             val entity = RecordingEntity(

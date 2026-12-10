@@ -23,9 +23,22 @@ class RootViewModel @Inject constructor(
 
     fun acceptConsent() = viewModelScope.launch { preferences.acceptConsent() }
     fun completeOnboarding() = viewModelScope.launch { preferences.completeOnboarding() }
-    fun setAutoRecord(enabled: Boolean) = viewModelScope.launch { preferences.setAutoRecordEnabled(enabled) }
-    fun setMonitoring(enabled: Boolean) = viewModelScope.launch { preferences.setMonitoringEnabled(enabled) }
     fun setMicFallback(enabled: Boolean) = viewModelScope.launch { preferences.setSpeakerMicAllowed(enabled) }
+
+    /** Turns on both policy flags before the screen starts the user-visible foreground service. */
+    fun enableAutomaticRecording(allowMicFallback: Boolean, onReady: () -> Unit) = viewModelScope.launch {
+        preferences.setSpeakerMicAllowed(allowMicFallback)
+        preferences.setAutoRecordEnabled(true)
+        preferences.setMonitoringEnabled(true)
+        onReady()
+    }
+
+    /** Stops automatic capture and monitoring together, without waiting for the next call. */
+    fun disableAutomaticRecording(onStopped: () -> Unit) = viewModelScope.launch {
+        preferences.setAutoRecordEnabled(false)
+        preferences.setMonitoringEnabled(false)
+        onStopped()
+    }
     fun setAppLockEnabled(enabled: Boolean) = viewModelScope.launch { preferences.setAppLockEnabled(enabled) }
     fun setRetentionDays(days: Int) = viewModelScope.launch { preferences.setRetentionDays(days) }
     fun setBitrate(bitsPerSecond: Int) = viewModelScope.launch { preferences.setAudioBitrate(bitsPerSecond) }
