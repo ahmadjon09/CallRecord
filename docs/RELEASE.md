@@ -1,6 +1,12 @@
 # Release and signing
 
-The `Signed Android release` workflow runs for tags matching `v*`. It builds and tests the app, signs the release APK, computes a SHA-256 checksum, and attaches both to the GitHub Release. CI builds are unsigned and must not be treated as production releases.
+The `Signed Android release` workflow runs for tags matching `v*`. It builds and tests the app, signs the release APK, computes a SHA-256 checksum, and attaches both to the GitHub Release. It does not upload to Google Play.
+
+## CI test APKs
+
+Android CI uploads a debug APK and an installable release-variant APK named `OvozDaftar.apk` inside the `ovozdaftar-release-apk` artifact. CI generates a temporary signing key on the runner, so these artifacts need no signing secrets. The temporary key is different on every run: the APK is suitable for one-off testing, but a later CI APK cannot update it in place; uninstall the old one first. These artifacts are not stable production releases and are retained for 14 days.
+
+For repeatable installs and in-place updates, use the signed release workflow with a long-lived signing key as described below.
 
 ## Create and store the signing key
 
