@@ -6,6 +6,14 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 8
+    # Kotlin compiler upgrades are held until Hilt metadata parsing and CodeQL support them.
+    # Ignore all version-update types only; Dependabot security updates remain eligible.
+    ignore:
+      - dependency-name: org.jetbrains.kotlin.plugin.compose
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
     groups:
       androidx:
         patterns:
