@@ -13,6 +13,16 @@
     <string name="search_no_results">Hech narsa topilmadi</string>
     <string name="contacts_empty_title">Arxivda kontaktlar yo‘q</string>
     <string name="contacts_empty_body">Saqlangan yozuvdan keyin kontaktlar haqida qisqacha ma’lumot shu yerda ko‘rinadi.</string>
+    <string name="contacts_permission_title">Telefon kontaktlarini ko‘rsatish</string>
+    <string name="contacts_permission_body">Qurilmadagi ism va telefon raqamlarini ko‘rsatishga ruxsat bering. Kontaktlar faqat telefoningizda qoladi; bu ruxsatsiz ham yozuvlar arxivi ishlaydi.</string>
+    <string name="contacts_allow_access">Kontaktlarga ruxsat berish</string>
+    <string name="contacts_search_hint">Kontaktlarni qidirish</string>
+    <string name="contacts_phonebook_section">Telefon kontaktlari</string>
+    <string name="contacts_archive_section">Arxivdagi kontaktlar</string>
+    <string name="contacts_device_empty_title">Telefon kontaktlari topilmadi</string>
+    <string name="contacts_device_empty_body">Android manzillar kitobini o‘qishga ruxsat bergach, telefon raqami bor kontaktlar shu yerda ko‘rinadi.</string>
+    <string name="contacts_no_results_title">Mos kontakt topilmadi</string>
+    <string name="contacts_no_results_body">Boshqa ism yoki telefon raqamini kiriting.</string>
     <string name="filter_all">Barchasi</string>
     <string name="filter_incoming">Kiruvchi</string>
     <string name="filter_outgoing">Chiquvchi</string>
@@ -43,7 +53,11 @@
     <string name="button_continue">Davom etish</string>
     <string name="button_later">Hozir emas</string>
     <string name="settings_auto_record_title">Avtomatik yozish</string>
-    <string name="settings_auto_record_summary">Mos yozib olish usuli mavjud bo‘lsa, kuzatilayotgan qo‘ng‘iroq faollashganda yozib oladi.</string>
+    <string name="settings_auto_record_summary">Sozlangach, OvozDaftar Android kiruvchi yoki chiquvchi uyali qo‘ng‘iroqni faol deb bilganda yozib olishga avtomatik urinadi; har bir qo‘ng‘iroqda hech narsa bosish shart emas. Audio manbasi mavjudligi va chiquvchi qo‘ng‘iroq vaqti qurilmaga bog‘liq.</string>
+    <string name="settings_monitor_active">Avtomatik kuzatuv yoqilgan. Xizmat ishlaganda doimiy bildirishnoma ko‘rinib turadi.</string>
+    <string name="settings_monitor_inactive">Avtomatik kuzatuv o‘chiq yoki pauzada. Qayta yuklangandan keyin uni shu yerdan qayta yoqing; Android xizmatni ko‘rinib turgan holda ishga tushirishni talab qiladi.</string>
+    <string name="settings_call_audio_notice">Android 10 va undan keyingi versiyalarda oddiy ilovalar raqamli qo‘ng‘iroq audiosini odatda yozib ololmaydi. Mikrofon zaxirasi faqat atrofdagi tovushni yozadi va karnay yoqilmasa suhbatdosh ovozini olmasligi mumkin. Internet qo‘ng‘iroqlari qo‘llab-quvvatlanmaydi.</string>
+    <string name="settings_no_capture_strategy_notice">Kuzatuv yoqilgan bo‘lishi mumkin, lekin mikrofon zaxirasiga ruxsat bermaguningizcha bu Android versiyasida audio yozish usuli mavjud emas.</string>
     <string name="settings_monitor_title">Qo‘ng‘iroqlarni kuzatish</string>
     <string name="settings_monitor_summary">Bu ekrandan ko‘rinib turadigan oldingi reja xizmatini ishga tushiring. Android xizmatni to‘xtatishi yoki qayta yuklangandan so‘ng ilovani qayta ochishni talab qilishi mumkin.</string>
     <string name="settings_speaker_mic_title">Mikrofon zaxirasiga ruxsat berish</string>
@@ -57,6 +71,13 @@
     <string name="privacy_summary">Yozuvlar va qaydlar ilovaning maxfiy xotirasida saqlanadi. Ilovada internet ruxsati, tahlil, xatolar hisoboti yoki bulut sinxronizatsiyasi yo‘q. Yozuv faqat siz ulashganingizda boshqa ilovaga nusxalanadi. Ilovani o‘chirsangiz, mahalliy fayllar ham o‘chadi.</string>
     <string name="stop_recording">Yozishni to‘xtatish</string>
     <string name="stop_monitoring">Kuzatishni to‘xtatish</string>
+    <string name="monitor_start_failed">Qo‘ng‘iroq kuzatuvini ishga tushirib bo‘lmadi. Android ruxsatlarini tekshirib, qayta urinib ko‘ring.</string>
     <string name="notification_recording_title">Yozuv olinmoqda</string>
     <string name="notification_monitor_title">Qo‘ng‘iroq kuzatuvi yoqilgan</string>
+    <string name="player_close">Pleyerni yopish</string>
+    <string name="player_seek_back">10 soniya orqaga</string>
+    <string name="player_seek_forward">10 soniya oldinga</string>
+    <string name="player_playback_error">Audio faylni ijro qilib bo‘lmadi. Fayl yo‘q yoki shikastlangan bo‘lishi mumkin.</string>
+    <string name="player_retry">Qayta urinish</string>
+    <string name="player_saved">Saqlandi</string>
 </resources>

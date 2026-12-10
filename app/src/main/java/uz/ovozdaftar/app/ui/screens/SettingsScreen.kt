@@ -79,11 +79,39 @@ fun SettingsScreen(
     val settings by rootViewModel.settings.collectAsStateWithLifecycle()
     val recordings by recordingsViewModel.recordings.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val monitorPermissions = buildList {
+        add(Manifest.permission.RECORD_AUDIO)
+        add(Manifest.permission.READ_PHONE_STATE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
+    }
+    val startAutomaticRecording: () -> Unit = {
+        rootViewModel.enableAutomaticRecording(settings.speakerMicAllowed) {
+            runCatching {
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, CallMonitorService::class.java).setAction(CallMonitorService.ACTION_START),
+                )
+            }.onFailure {
+                rootViewModel.disableAutomaticRecording { }
+                Toast.makeText(context, R.string.monitor_start_failed, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    val stopAutomaticRecording: () -> Unit = {
+        rootViewModel.disableAutomaticRecording {
+            runCatching {
+                context.startService(
+                    Intent(context, CallMonitorService::class.java).setAction(CallMonitorService.ACTION_STOP_MONITORING),
+                )
+            }
+        }
+    }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
-        val allGranted = results.values.all { it }
+        val allGranted = results.values.all { it } && monitorPermissions.all { permission ->
+            ContextCompat.checkSelfPermission(context, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        }
         if (allGranted) {
-            rootViewModel.setMonitoring(true)
-            ContextCompat.startForegroundService(context, Intent(context, CallMonitorService::class.java).setAction(CallMonitorService.ACTION_START))
+            startAutomaticRecording()
         } else {
             Toast.makeText(context, R.string.monitor_permissions_required, Toast.LENGTH_LONG).show()
         }
@@ -154,11 +182,27 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             SettingSection(title = stringResource(R.string.settings_auto_record_title), icon = Icons.Outlined.Mic) {
+                val automaticRecordingActive = settings.autoRecordEnabled && settings.monitoringEnabled
                 SettingSwitch(
                     title = stringResource(R.string.settings_auto_record_title),
                     summary = stringResource(R.string.settings_auto_record_summary),
-                    checked = settings.autoRecordEnabled,
-                    onCheckedChange = rootViewModel::setAutoRecord,
+                    checked = automaticRecordingActive,
+                    onCheckedChange = { enabled ->
+                        if (!enabled) {
+                            stopAutomaticRecording()
+                        } else {
+                            val allGranted = monitorPermissions.all { permission ->
+                                ContextCompat.checkSelfPermission(context, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                            }
+                            if (allGranted) startAutomaticRecording()
+                            else permissionLauncher.launch(monitorPermissions.toTypedArray())
+                        }
+                    },
+                )
+                Text(
+                    stringResource(if (automaticRecordingActive) R.string.settings_monitor_active else R.string.settings_monitor_inactive),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 SettingSwitch(
                     title = stringResource(R.string.settings_speaker_mic_title),
@@ -166,30 +210,10 @@ fun SettingsScreen(
                     checked = settings.speakerMicAllowed,
                     onCheckedChange = rootViewModel::setMicFallback,
                 )
-                SettingSwitch(
-                    title = stringResource(R.string.settings_monitor_title),
-                    summary = stringResource(R.string.settings_monitor_summary),
-                    checked = settings.monitoringEnabled,
-                    onCheckedChange = { enabled ->
-                        if (enabled) {
-                            val permissions = buildList {
-                                add(Manifest.permission.RECORD_AUDIO)
-                                add(Manifest.permission.READ_PHONE_STATE)
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
-                            }.toTypedArray()
-                            val allGranted = permissions.all { permission ->
-                                ContextCompat.checkSelfPermission(context, permission) == android.content.pm.PackageManager.PERMISSION_GRANTED
-                            }
-                            if (allGranted) {
-                                rootViewModel.setMonitoring(true)
-                                ContextCompat.startForegroundService(context, Intent(context, CallMonitorService::class.java).setAction(CallMonitorService.ACTION_START))
-                            } else permissionLauncher.launch(permissions)
-                        } else {
-                            rootViewModel.setMonitoring(false)
-                            context.startService(Intent(context, CallMonitorService::class.java).setAction(CallMonitorService.ACTION_STOP_MONITORING))
-                        }
-                    },
-                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !settings.speakerMicAllowed) {
+                    Text(stringResource(R.string.settings_no_capture_strategy_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                }
+                Text(stringResource(R.string.settings_call_audio_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.settings_bitrate_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(R.string.settings_bitrate_summary), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(value = settings.audioBitrate.toFloat(), onValueChange = { rootViewModel.setBitrate(it.toInt()) }, valueRange = 32_000f..128_000f, steps = 5)

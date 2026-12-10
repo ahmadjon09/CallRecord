@@ -13,6 +13,16 @@
     <string name="search_no_results">Ҳеч нарса топилмади</string>
     <string name="contacts_empty_title">Архивда контактлар йўқ</string>
     <string name="contacts_empty_body">Сақланган ёзувдан кейин контактлар ҳақидаги қисқача маълумот шу ерда кўринади.</string>
+    <string name="contacts_permission_title">Телефон контактларини кўрсатиш</string>
+    <string name="contacts_permission_body">Қурилмадаги исм ва телефон рақамларини кўрсатишга рухсат беринг. Контактлар фақат телефонда қолади; бу рухсатсиз ҳам ёзувлар архиви ишлайди.</string>
+    <string name="contacts_allow_access">Контактларга рухсат бериш</string>
+    <string name="contacts_search_hint">Контактларни қидириш</string>
+    <string name="contacts_phonebook_section">Телефон контактлари</string>
+    <string name="contacts_archive_section">Архивдаги контактлар</string>
+    <string name="contacts_device_empty_title">Телефон контактлари топилмади</string>
+    <string name="contacts_device_empty_body">Android манзиллар китобини ўқишга рухсат бергач, телефон рақами бор контактлар шу ерда кўринади.</string>
+    <string name="contacts_no_results_title">Мос контакт топилмади</string>
+    <string name="contacts_no_results_body">Бошқа исм ёки телефон рақамини киритинг.</string>
     <string name="filter_all">Барчаси</string>
     <string name="filter_incoming">Кирувчи</string>
     <string name="filter_outgoing">Чиқувчи</string>
@@ -43,7 +53,11 @@
     <string name="button_continue">Давом этиш</string>
     <string name="button_later">Ҳозир эмас</string>
     <string name="settings_auto_record_title">Автоматик ёзиш</string>
-    <string name="settings_auto_record_summary">Мос ёзиш усули мавжуд бўлса, кузатилаётган қўнғироқ фаол бўлганда ёзиб олади.</string>
+    <string name="settings_auto_record_summary">Созлангач, OvozDaftar Android кирувчи ёки чиқувчи уяли қўнғироқни фаол деб билганда автоматик ёзиб олишга уринади; ҳар бир қўнғироқда ҳеч нарса босиш шарт эмас. Аудио манбаси ва чиқувчи қўнғироқ вақти қурилмага боғлиқ.</string>
+    <string name="settings_monitor_active">Автоматик кузатув ёқилган. Хизмат ишлаганда доимий билдиришнома кўриниб туради.</string>
+    <string name="settings_monitor_inactive">Автоматик кузатув ўчиқ ёки тўхтатилган. Қайта юклангандан кейин уни шу ердан қайта ёқинг; Android хизматни кўринадиган тарзда ишга туширишни талаб қилади.</string>
+    <string name="settings_call_audio_notice">Android 10 ва ундан кейинги версияларда оддий иловалар рақамли қўнғироқ аудиосини одатда ёзиб ололмайди. Микрофон захираси фақат атрофдаги товушни ёзади ва карнай ёқилмаса суҳбатдош овозини олмаслиги мумкин. Интернет қўнғироқлари қўллаб-қувватланмайди.</string>
+    <string name="settings_no_capture_strategy_notice">Кузатув ёқилган бўлиши мумкин, лекин микрофон захирасига рухсат бермагунингизча бу Android версиясида аудио ёзиш усули йўқ.</string>
     <string name="settings_monitor_title">Қўнғироқларни кузатиш</string>
     <string name="settings_monitor_summary">Бу экрандан кўринадиган олдинги режа хизматини ишга туширинг. Android хизматни тўхтатиши ёки қайта ишга туширилгандан кейин иловани қайта очишни талаб қилиши мумкин.</string>
     <string name="settings_speaker_mic_title">Микрофон захирасига рухсат бериш</string>
@@ -57,6 +71,13 @@
     <string name="privacy_summary">Ёзув ва қайдлар илованинг хусусий хотирасида сақланади. Интернет рухсати, таҳлил, хатолар ҳисоботи ёки булут синхронлашуви йўқ. Ёзув фақат сиз улашганингизда бошқа иловага нусхаланади. Иловани ўчирсангиз, маҳаллий файллар ҳам ўчади.</string>
     <string name="stop_recording">Ёзишни тўхтатиш</string>
     <string name="stop_monitoring">Кузатишни тўхтатиш</string>
+    <string name="monitor_start_failed">Қўнғироқ кузатувини ишга тушириб бўлмади. Android рухсатларини текшириб, қайта уриниб кўринг.</string>
     <string name="notification_recording_title">Ёзув олинмоқда</string>
     <string name="notification_monitor_title">Қўнғироқ кузатуви ёқилган</string>
+    <string name="player_close">Плеерни ёпиш</string>
+    <string name="player_seek_back">10 сония орқага</string>
+    <string name="player_seek_forward">10 сония олдинга</string>
+    <string name="player_playback_error">Аудио файлни ижро қилиб бўлмади. Файл йўқ ёки шикастланган бўлиши мумкин.</string>
+    <string name="player_retry">Қайта уриниш</string>
+    <string name="player_saved">Сақланди</string>
 </resources>
