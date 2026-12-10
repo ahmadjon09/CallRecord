@@ -36,17 +36,36 @@ jobs:
       - name: Validate Gradle Wrapper JAR
         uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      - name: Verify pinned Gradle Wrapper checksum
-        run: |
-          echo '3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check --strict
-          grep -F 'gradle-9.8.1-bin.zip' gradle/wrapper/gradle-wrapper.properties
-          grep -F 'distributionSha256Sum=dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f' gradle/wrapper/gradle-wrapper.properties
+      - name: Verify pinned Gradle Wrapper checksums
+        run: scripts/verify_gradle_wrapper.sh
 
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-provider: basic
           dependency-graph: disabled
+
+      - name: Generate a temporary signing key for the CI release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          keystore_path="$RUNNER_TEMP/ovozdaftar-ci-release.jks"
+          keystore_password="$(openssl rand -hex 32)"
+          key_alias=ci-release
+          keytool -genkeypair -noprompt -storetype JKS \
+            -keystore "$keystore_path" \
+            -storepass "$keystore_password" \
+            -keypass "$keystore_password" \
+            -alias "$key_alias" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname 'CN=OvozDaftar CI'
+          {
+            echo "ANDROID_KEYSTORE_PATH=$keystore_path"
+            echo "ANDROID_KEYSTORE_PASSWORD=$keystore_password"
+            echo "ANDROID_KEY_ALIAS=$key_alias"
+            echo "ANDROID_KEY_PASSWORD=$keystore_password"
+          } >> "$GITHUB_ENV"
 
       - name: Run unit tests, lint, and APK builds
         shell: bash
@@ -166,8 +185,13 @@ jobs:
               print(f'::error title=Lint report discovery::{names}')
           PY
 
+      - name: Name the installable release APK
+        run: |
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/release/app-release.apk release-artifacts/OvozDaftar.apk
+
       - name: Verify built APKs have no Internet permission
-        run: scripts/verify_apk_permissions.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
+        run: scripts/verify_apk_permissions.sh app/build/outputs/apk/debug/*.apk release-artifacts/OvozDaftar.apk
 
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -177,10 +201,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload unsigned release APK
+      - name: Upload installable release APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ovozdaftar-release-unsigned-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: ovozdaftar-release-apk
+          path: release-artifacts/OvozDaftar.apk
           if-no-files-found: error
           retention-days: 14
